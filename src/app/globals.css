@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand navy / royal blue — drawn from the Nilam Realty logo */
+  --color-navy-50: #f2f6fc;
+  --color-navy-100: #e2ebf7;
+  --color-navy-200: #c4d7ef;
+  --color-navy-300: #94b6e1;
+  --color-navy-400: #5c8ecd;
+  --color-navy-500: #366fba;
+  --color-navy-600: #1d4e9e;
+  --color-navy-700: #1a4184;
+  --color-navy-800: #16336a;
+  --color-navy-900: #102750;
+  --color-navy-950: #0b1a38;
+
+  /* Warm gold — drawn from the logo wordmark */
+  --color-gold-50: #fdf9ef;
+  --color-gold-100: #f9efd6;
+  --color-gold-200: #f2ddab;
+  --color-gold-300: #e9c476;
+  --color-gold-400: #dfa94a;
+  --color-gold-500: #d5912f;
+  --color-gold-600: #c8922a;
+  --color-gold-700: #9e5f20;
+  --color-gold-800: #814c20;
+  --color-gold-900: #6a3f1e;
+
+  /* Soft sand neutrals */
+  --color-sand-50: #faf8f3;
+  --color-sand-100: #f3efe4;
+  --color-sand-200: #e7ddc8;
+  --color-sand-300: #d6c5a3;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+
+  --shadow-card: 0 1px 2px rgb(16 39 80 / 0.05), 0 8px 24px -8px rgb(16 39 80 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(16 39 80 / 0.06), 0 20px 40px -12px rgb(16 39 80 / 0.22);
+
+  --animate-fade-up: fade-up 0.6s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-slate-800);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold-200);
+  color: var(--color-navy-900);
+}
+
+/* Elegant thin scrollbar for overflow tables/drawers */
+.nice-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-slate-300) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
